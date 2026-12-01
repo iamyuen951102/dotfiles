@@ -41,6 +41,9 @@ git clone https://github.com/iamyuen951102/dotfiles.git "$env:USERPROFILE\dotfil
 
 首次克隆会弹出 Git Credential Manager 窗口，用你的 GitHub 账号登录授权即可。
 
+> 如果提示「禁止运行脚本」，改用：
+> `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\dotfiles\bootstrap.ps1"`
+
 ### 方式 B：连 Git 都没有的全新机器
 
 ```powershell
