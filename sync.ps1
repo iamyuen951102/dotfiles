@@ -68,7 +68,7 @@ Write-Host '==> guarding secrets'
 Push-Location $repo
 try {
     git reset -q
-    git rm -r -q --cached --ignore-unmatch 'pi/auth.json' 'pi/mcp-auth.json' 2>$null
+    git rm -r -q --cached --ignore-unmatch 'shared/pi/auth.json' 'shared/pi/mcp-auth.json' 2>$null
 } finally { Pop-Location }
 
 Write-Host '==> staging'
