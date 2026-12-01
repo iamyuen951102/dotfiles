@@ -190,8 +190,8 @@ function Invoke-Preflight {
         Write-Warn2 '未以管理员身份运行 —— Node.js / Python 等系统级安装可能失败'
     }
 
-    if (-not (Test-Path (Join-Path $RepoRoot 'pi\settings.json'))) {
-        throw "未找到仓库内容（$RepoRoot\pi\settings.json）。请在 dotfiles 仓库根目录运行本脚本。"
+    if (-not (Test-Path (Join-Path $RepoRoot 'shared\pi\settings.json'))) {
+        throw "未找到仓库内容（$RepoRoot\shared\pi\settings.json）。请在 dotfiles 仓库根目录运行本脚本。"
     }
     Write-Ok "配置仓库: $RepoRoot"
 
@@ -366,26 +366,26 @@ function Invoke-DeployConfigs {
     }
 
     # --- pi agent ---
-    Deploy-File (Join-Path $RepoRoot 'pi\AGENTS.md')        $PiAgentDir
-    Deploy-File (Join-Path $RepoRoot 'pi\settings.json')    $PiAgentDir
-    Deploy-File (Join-Path $RepoRoot 'pi\mcp.json')         $PiAgentDir
-    Deploy-File (Join-Path $RepoRoot 'pi\mcp-adapter.json') $PiAgentDir
-    Deploy-Tree (Join-Path $RepoRoot 'pi\agents')           (Join-Path $PiAgentDir 'agents')
-    Deploy-Tree (Join-Path $RepoRoot 'pi\extensions')       (Join-Path $PiAgentDir 'extensions')
-    Deploy-Tree (Join-Path $RepoRoot 'pi\skills')           (Join-Path $PiAgentDir 'skills')
+    Deploy-File (Join-Path $RepoRoot 'shared\pi\AGENTS.md')        $PiAgentDir
+    Deploy-File (Join-Path $RepoRoot 'shared\pi\settings.json')    $PiAgentDir
+    Deploy-File (Join-Path $RepoRoot 'shared\pi\mcp.json')         $PiAgentDir
+    Deploy-File (Join-Path $RepoRoot 'shared\pi\mcp-adapter.json') $PiAgentDir
+    Deploy-Tree (Join-Path $RepoRoot 'shared\pi\agents')           (Join-Path $PiAgentDir 'agents')
+    Deploy-Tree (Join-Path $RepoRoot 'shared\pi\extensions')       (Join-Path $PiAgentDir 'extensions')
+    Deploy-Tree (Join-Path $RepoRoot 'shared\pi\skills')           (Join-Path $PiAgentDir 'skills')
 
     # --- Nushell ---
-    Deploy-File (Join-Path $RepoRoot 'nushell\config.nu') $NuDir
-    Deploy-File (Join-Path $RepoRoot 'nushell\env.nu')    $NuDir
+    Deploy-File (Join-Path $RepoRoot 'windows\nushell\config.nu') $NuDir
+    Deploy-File (Join-Path $RepoRoot 'windows\nushell\env.nu')    $NuDir
 
     # --- Windows Terminal ---
     $wtDir = Resolve-WindowsTerminalDir
-    Deploy-File (Join-Path $RepoRoot 'windows-terminal\settings.json') $wtDir
+    Deploy-File (Join-Path $RepoRoot 'windows\windows-terminal\settings.json') $wtDir
 
     # --- 主题 ---
-    Deploy-File (Join-Path $RepoRoot 'themes\starship.toml')          $ConfigDir
-    Deploy-File (Join-Path $RepoRoot 'themes\fastfetch\config.jsonc') (Join-Path $ConfigDir 'fastfetch')
-    Deploy-Tree (Join-Path $RepoRoot 'themes\catppuccin-windows')     $Catppuccin
+    Deploy-File (Join-Path $RepoRoot 'shared\starship.toml')          $ConfigDir
+    Deploy-File (Join-Path $RepoRoot 'shared\fastfetch\config.jsonc') (Join-Path $ConfigDir 'fastfetch')
+    Deploy-Tree (Join-Path $RepoRoot 'windows\catppuccin-windows')    $Catppuccin
 }
 
 # ---------------------------------------------------------------------------

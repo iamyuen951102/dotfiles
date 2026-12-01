@@ -61,25 +61,25 @@ Write-Host "==> restoring from $repo"
 if (-not $WhatIfOnly) { Write-Host "backups go to $backupRoot" }
 
 # pi agent
-Restore-File (Join-Path $repo 'pi\AGENTS.md')        $pi
-Restore-File (Join-Path $repo 'pi\settings.json')    $pi
-Restore-File (Join-Path $repo 'pi\mcp.json')         $pi
-Restore-File (Join-Path $repo 'pi\mcp-adapter.json') $pi
-Restore-Tree (Join-Path $repo 'pi\agents')           (Join-Path $pi 'agents')
-Restore-Tree (Join-Path $repo 'pi\extensions')       (Join-Path $pi 'extensions')
-Restore-Tree (Join-Path $repo 'pi\skills')           (Join-Path $pi 'skills')
+Restore-File (Join-Path $repo 'shared\pi\AGENTS.md')        $pi
+Restore-File (Join-Path $repo 'shared\pi\settings.json')    $pi
+Restore-File (Join-Path $repo 'shared\pi\mcp.json')         $pi
+Restore-File (Join-Path $repo 'shared\pi\mcp-adapter.json') $pi
+Restore-Tree (Join-Path $repo 'shared\pi\agents')           (Join-Path $pi 'agents')
+Restore-Tree (Join-Path $repo 'shared\pi\extensions')       (Join-Path $pi 'extensions')
+Restore-Tree (Join-Path $repo 'shared\pi\skills')           (Join-Path $pi 'skills')
 
 # nushell
-Restore-File (Join-Path $repo 'nushell\config.nu') $nu
-Restore-File (Join-Path $repo 'nushell\env.nu')    $nu
+Restore-File (Join-Path $repo 'windows\nushell\config.nu') $nu
+Restore-File (Join-Path $repo 'windows\nushell\env.nu')    $nu
 
 # Windows Terminal
-Restore-File (Join-Path $repo 'windows-terminal\settings.json') $wt
+Restore-File (Join-Path $repo 'windows\windows-terminal\settings.json') $wt
 
 # themes
-Restore-File (Join-Path $repo 'themes\starship.toml')          $cfg
-Restore-File (Join-Path $repo 'themes\fastfetch\config.jsonc') (Join-Path $cfg 'fastfetch')
-Restore-Tree (Join-Path $repo 'themes\catppuccin-windows')     $cat
+Restore-File (Join-Path $repo 'shared\starship.toml')          $cfg
+Restore-File (Join-Path $repo 'shared\fastfetch\config.jsonc') (Join-Path $cfg 'fastfetch')
+Restore-Tree (Join-Path $repo 'windows\catppuccin-windows')    $cat
 
 Write-Host ''
 Write-Host '==> next steps (not backed up by design)'

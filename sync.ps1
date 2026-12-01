@@ -43,25 +43,25 @@ function Sync-Tree {
 Write-Host "==> mirroring configs into $repo"
 
 # pi agent
-Sync-File (Join-Path $pi 'AGENTS.md')         (Join-Path $repo 'pi')
-Sync-File (Join-Path $pi 'settings.json')     (Join-Path $repo 'pi')
-Sync-File (Join-Path $pi 'mcp.json')          (Join-Path $repo 'pi')
-Sync-File (Join-Path $pi 'mcp-adapter.json')  (Join-Path $repo 'pi')
-Sync-Tree (Join-Path $pi 'agents')            (Join-Path $repo 'pi\agents')
-Sync-Tree (Join-Path $pi 'extensions')        (Join-Path $repo 'pi\extensions') @('node_modules') @('*.log')
-Sync-Tree (Join-Path $pi 'skills')            (Join-Path $repo 'pi\skills') @('.venv', '__pycache__', 'node_modules', '.git') @('*.pyc')
+Sync-File (Join-Path $pi 'AGENTS.md')         (Join-Path $repo 'shared\pi')
+Sync-File (Join-Path $pi 'settings.json')     (Join-Path $repo 'shared\pi')
+Sync-File (Join-Path $pi 'mcp.json')          (Join-Path $repo 'shared\pi')
+Sync-File (Join-Path $pi 'mcp-adapter.json')  (Join-Path $repo 'shared\pi')
+Sync-Tree (Join-Path $pi 'agents')            (Join-Path $repo 'shared\pi\agents')
+Sync-Tree (Join-Path $pi 'extensions')        (Join-Path $repo 'shared\pi\extensions') @('node_modules') @('*.log')
+Sync-Tree (Join-Path $pi 'skills')            (Join-Path $repo 'shared\pi\skills') @('.venv', '__pycache__', 'node_modules', '.git') @('*.pyc')
 
 # nushell
-Sync-File (Join-Path $nu 'config.nu') (Join-Path $repo 'nushell')
-Sync-File (Join-Path $nu 'env.nu')    (Join-Path $repo 'nushell')
+Sync-File (Join-Path $nu 'config.nu') (Join-Path $repo 'windows\nushell')
+Sync-File (Join-Path $nu 'env.nu')    (Join-Path $repo 'windows\nushell')
 
 # Windows Terminal
-Sync-File (Join-Path $wt 'settings.json') (Join-Path $repo 'windows-terminal')
+Sync-File (Join-Path $wt 'settings.json') (Join-Path $repo 'windows\windows-terminal')
 
 # themes
-Sync-File (Join-Path $cfg 'starship.toml')          (Join-Path $repo 'themes')
-Sync-File (Join-Path $cfg 'fastfetch\config.jsonc') (Join-Path $repo 'themes\fastfetch')
-Sync-Tree $cat (Join-Path $repo 'themes\catppuccin-windows') @() @('backup-*')
+Sync-File (Join-Path $cfg 'starship.toml')          (Join-Path $repo 'shared')
+Sync-File (Join-Path $cfg 'fastfetch\config.jsonc') (Join-Path $repo 'shared\fastfetch')
+Sync-Tree $cat (Join-Path $repo 'windows\catppuccin-windows') @() @('backup-*')
 
 # safety net: never stage credentials even if something slipped through
 Write-Host '==> guarding secrets'

@@ -7,16 +7,14 @@ mcp-auth.json
 *.key
 
 # ===== pi agent runtime state =====
-pi/sessions/
-pi/web-search-cache/
-pi/mcp-cache.json
-pi/mcp-last-seen-version.json
-pi/models-store.json
-pi/bin/
-pi/npm/
-pi/git/
-pi/pi-web-access/
-pi/extensions-disabled/
+**/sessions/
+**/web-search-cache/
+**/mcp-cache.json
+**/mcp-last-seen-version.json
+**/models-store.json
+**/bin/
+**/pi-web-access/
+**/extensions-disabled/
 
 # ===== Dependencies / virtualenvs =====
 node_modules/
@@ -32,3 +30,5 @@ desktop.ini
 *.log
 *.bak
 *.bak-*
+.backup-*/
+.dotfiles-backup/
