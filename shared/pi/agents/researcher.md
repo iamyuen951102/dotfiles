@@ -3,7 +3,7 @@ name: researcher
 description: Use for external documentation, API research, version verification, and technology comparison.
 model: deepseek/deepseek-flash
 thinking: medium
-tools: read, grep, find, ls
+tools: read, grep, find, ls, web_search, web_fetch, fetch_content
 session-mode: lineage-only
 spawning: false
 auto-exit: true

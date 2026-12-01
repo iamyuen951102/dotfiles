@@ -1,0 +1,36 @@
+diff --git a/pi-extension/subagents/index.ts b/pi-extension/subagents/index.ts
+index 8f2dba9..b3bbf7d 100644
+--- a/pi-extension/subagents/index.ts
++++ b/pi-extension/subagents/index.ts
+@@ -205,7 +205,7 @@ function getBundledAgentsDir(): string {
+ }
+ 
+ function getFrontmatterValue(frontmatter: string, key: string): string | undefined {
+-  const match = frontmatter.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
++  const match = frontmatter.match(new RegExp(`^${key}:\\s*(.+?)\\r?$`, "m"));
+   return match ? match[1].trim() : undefined;
+ }
+ 
+@@ -221,11 +221,11 @@ function parseSessionMode(value: string | undefined): SubagentSessionMode | unde
+ }
+ 
+ function parseAgentDefinition(content: string, fallbackName: string): AgentDefinition | null {
+-  const match = content.match(/^---\n([\s\S]*?)\n---/);
++  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+   if (!match) return null;
+ 
+   const frontmatter = match[1];
+-  const body = content.replace(/^---\n[\s\S]*?\n---\n*/, "").trim();
++  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "").trim();
+   const systemPromptMode = getFrontmatterValue(frontmatter, "system-prompt");
+ 
+   return {
+@@ -2172,7 +2172,7 @@ export default function subagentsExtension(pi: ExtensionAPI) {
+       // Load the plan skill from the subagents extension directory
+       const planSkillPath = join(SUBAGENTS_DIR, "plan-skill.md");
+       let content = readFileSync(planSkillPath, "utf8");
+-      content = content.replace(/^---\n[\s\S]*?\n---\n*/, "");
++      content = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+       pi.sendUserMessage(
+         `<skill name="plan" location="${planSkillPath}">\n${content.trim()}\n</skill>\n\n${task}`,
+       );
