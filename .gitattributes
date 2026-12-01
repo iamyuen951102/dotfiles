@@ -1,0 +1,2 @@
+# pi subagent definitions: keep LF (frontmatter parser in pi-interactive-subagents)
+shared/pi/agents/*.md text eol=lf
