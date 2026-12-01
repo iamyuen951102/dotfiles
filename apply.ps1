@@ -30,9 +30,6 @@ function Backup-Path {
     if (-not (Test-Path $Target)) { return }
     $rel = $Target -replace '^[A-Za-z]:\\', ''
     $dest = Join-Path $backupRoot $rel
-    if (Test-Path (Split-Path $dest -Parent) -PathType Leaf) {
-        New-Item -ItemType Directory -Force -Path (Split-Path $dest -Parent) | Out-Null
-    }
     New-Item -ItemType Directory -Force -Path (Split-Path $dest -Parent) | Out-Null
     Copy-Item $Target $dest -Recurse -Force
     Write-Host ("  backup {0}" -f $Target)
