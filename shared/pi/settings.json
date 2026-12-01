@@ -364,5 +364,6 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1"
   },
-  "theme": "dark"
+  "theme": "dark",
+  "tuiMode": "regular"
 }
