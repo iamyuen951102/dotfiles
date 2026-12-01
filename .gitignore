@@ -1,0 +1,34 @@
+# ===== Secrets / credentials (NEVER commit) =====
+auth.json
+mcp-auth.json
+**/secrets.json
+*.token
+*.pem
+*.key
+
+# ===== pi agent runtime state =====
+pi/sessions/
+pi/web-search-cache/
+pi/mcp-cache.json
+pi/mcp-last-seen-version.json
+pi/models-store.json
+pi/bin/
+pi/npm/
+pi/git/
+pi/pi-web-access/
+pi/extensions-disabled/
+
+# ===== Dependencies / virtualenvs =====
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ===== OS / editor noise =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.bak-*

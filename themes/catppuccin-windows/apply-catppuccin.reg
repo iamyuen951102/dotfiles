@@ -1,0 +1,14 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
+"AccentColor"=dword:fffab489
+"AccentColorInactive"=dword:ffb79784
+"ColorizationColor"=dword:c489b4fa
+"ColorizationAfterglow"=dword:c489b4fa
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent]
+"AccentColorMenu"=dword:fffab489
+"StartColorMenu"=dword:ff8a634b
+"AccentColor"=dword:fffab489
+"AccentPalette"=hex:ca,dd,fd,00,bb,d4,fc,00,aa,c9,fb,00,89,b4,fa,00,63,82,b4,00,44,5a,7d,00,29,36,4b,00,16,1d,28,00
+

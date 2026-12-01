@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "directTools": false,
+    "allowInstall": false,
+    "idleTimeout": 5,
+    "requestTimeoutMs": 60000,
+    "showStatusIcon": true,
+    "approveTools": true
+  }
+}
