@@ -25,6 +25,7 @@ dotfiles/
 ├── windows/                       # Windows 专属
 │   ├── nushell/config.nu, env.nu
 │   ├── windows-terminal/settings.json
+│   ├── psmux/.psmux.conf          # tmux for Windows（Catppuccin + extended-keys）
 │   └── catppuccin-windows/         # 系统级 Catppuccin 脚本
 │
 ├── linux/                         # Linux 专属
@@ -69,7 +70,7 @@ winget install -e --id Git.Git --accept-package-agreements --accept-source-agree
 ### install.ps1 做了什么
 
 1. **环境检查** —— Windows / PowerShell 版本、仓库完整性、是否管理员
-2. **winget 安装工具** —— `git` `nu` `starship` `zoxide` `fzf` `bat` `rg` `carapace` `fastfetch` `node`(LTS) `python`(3.13) `Windows Terminal`
+2. **winget 安装工具** —— `git` `nu` `starship` `zoxide` `fzf` `bat` `rg` `carapace` `fastfetch` `psmux` `node`(LTS) `python`(3.13) `Windows Terminal`
 3. **安装 pi agent** —— `npm i -g @earendil-works/pi-coding-agent`
 4. **部署配置** —— 覆盖前备份到 `%USERPROFILE%\.dotfiles-backup\<时间戳>`
 5. **扩展依赖** —— `shared/pi/extensions/*` 中带 `package.json` 的目录执行 `npm install`
@@ -179,6 +180,7 @@ pi
 | `shared/fastfetch/config.jsonc` | `%USERPROFILE%\.config\fastfetch\` | `~/.config/fastfetch/` |
 | `windows/nushell/*` | `%APPDATA%\nushell\` | — |
 | `windows/windows-terminal/settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\` | — |
+| `windows/psmux/.psmux.conf` | `%USERPROFILE%\.psmux.conf` | — |
 | `windows/catppuccin-windows/*` | `%USERPROFILE%\catppuccin-windows\` | — |
 | `linux/nushell/*` | — | `~/.config/nushell/` |
 | `linux/terminal/*` | — | 见上表 |
@@ -233,6 +235,9 @@ cd ~/dotfiles
 ## 主题
 
 - **Windows Terminal**：默认 `Catppuccin Mocha`（scheme + tab 主题内嵌在 settings.json），另有 `Tokyo Night` 备选
+- **psmux**：`default-shell nu` + Catppuccin Mocha 状态栏 + `extended-keys on`（csi-u）
+  > psmux 的 ConPTY 后端不支持关闭自动换行（DECAWM），因此 pi 使用 `tuiMode: regular`；
+  > 在 psmux 里用 `pi --tui-mode fullscreen` 会重现重绘错位。
 - **Linux 终端**：kitty / WezTerm / Alacritty / foot / Konsole / GNOME Terminal 全部 Catppuccin Mocha
 - **Nushell 提示符**：Starship（`shared/starship.toml`，Windows 与 Linux 共用）
 - **系统级配色**（可选，修改注册表）：`windows/catppuccin-windows/apply-catppuccin.reg`

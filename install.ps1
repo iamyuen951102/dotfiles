@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     在任意一台 Windows 10/11 机器上运行本脚本即可：
-      1. 用 winget 安装缺失的命令行工具（git / nu / starship / zoxide / fzf / bat / rg / carapace / fastfetch / node / python / Windows Terminal）
+      1. 用 winget 安装缺失的命令行工具（git / nu / starship / zoxide / fzf / bat / rg / carapace / fastfetch / psmux / node / python / Windows Terminal）
       2. 全局安装 pi coding agent (npm)
       3. 把本仓库的配置部署到用户目录（已存在的文件先备份）
       4. 安装 pi 扩展的 npm 依赖、创建 pdf-reader 技能的 Python 虚拟环境
@@ -222,6 +222,7 @@ function Invoke-Dependencies {
         @{ Cmd = 'rg';        Id = 'BurntSushi.ripgrep.MSVC';   Label = 'ripgrep' }
         @{ Cmd = 'carapace';  Id = 'rsteube.Carapace';          Label = 'Carapace' }
         @{ Cmd = 'fastfetch'; Id = 'Fastfetch-cli.Fastfetch';   Label = 'fastfetch' }
+        @{ Cmd = 'psmux';     Id = 'marlocarlo.psmux';          Label = 'psmux (tmux for Windows)' }
         @{ Cmd = 'node';      Id = 'OpenJS.NodeJS.LTS';         Label = 'Node.js LTS' }
         @{ Cmd = 'python';    Id = 'Python.Python.3.13';        Label = 'Python 3.13' }
     )
@@ -386,6 +387,9 @@ function Invoke-DeployConfigs {
     Deploy-File (Join-Path $RepoRoot 'shared\starship.toml')          $ConfigDir
     Deploy-File (Join-Path $RepoRoot 'shared\fastfetch\config.jsonc') (Join-Path $ConfigDir 'fastfetch')
     Deploy-Tree (Join-Path $RepoRoot 'windows\catppuccin-windows')    $Catppuccin
+
+    # --- psmux (tmux for Windows) ---
+    Deploy-File (Join-Path $RepoRoot 'windows\psmux\.psmux.conf') $env:USERPROFILE
 }
 
 # ---------------------------------------------------------------------------
@@ -529,6 +533,10 @@ function Invoke-Verify {
 
     if (Test-Path (Join-Path $PiAgentDir 'settings.json')) {
         Write-Ok 'pi 配置'
+    }
+
+    if (Test-Path (Join-Path $env:USERPROFILE '.psmux.conf')) {
+        Write-Ok 'psmux 配置'
     }
 }
 

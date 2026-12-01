@@ -81,6 +81,9 @@ Restore-File (Join-Path $repo 'shared\starship.toml')          $cfg
 Restore-File (Join-Path $repo 'shared\fastfetch\config.jsonc') (Join-Path $cfg 'fastfetch')
 Restore-Tree (Join-Path $repo 'windows\catppuccin-windows')    $cat
 
+# psmux (tmux for Windows)
+Restore-File (Join-Path $repo 'windows\psmux\.psmux.conf') $env:USERPROFILE
+
 Write-Host ''
 Write-Host '==> next steps (not backed up by design)'
 Write-Host '  1. pi: re-authenticate (auth.json) and run: cd $env:USERPROFILE\.pi\agent; pi'

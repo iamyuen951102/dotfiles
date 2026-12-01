@@ -63,6 +63,9 @@ Sync-File (Join-Path $cfg 'starship.toml')          (Join-Path $repo 'shared')
 Sync-File (Join-Path $cfg 'fastfetch\config.jsonc') (Join-Path $repo 'shared\fastfetch')
 Sync-Tree $cat (Join-Path $repo 'windows\catppuccin-windows') @() @('backup-*')
 
+# psmux (tmux for Windows)
+Sync-File (Join-Path $env:USERPROFILE '.psmux.conf') (Join-Path $repo 'windows\psmux')
+
 # safety net: never stage credentials even if something slipped through
 Write-Host '==> guarding secrets'
 Push-Location $repo
