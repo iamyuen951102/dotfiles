@@ -24,8 +24,82 @@ dotfiles/
 │   ├── fastfetch/config.jsonc
 │   └── catppuccin-windows/   # Catppuccin 系统级主题脚本
 ├── apply.ps1                 # 从本仓库还原配置到本机
-└── sync.ps1                  # 从本机抓取最新配置到本仓库
+├── sync.ps1                  # 从本机抓取最新配置到本仓库
+├── install.ps1               # 一键部署（装依赖 + 部署配置 + 自检）
+└── bootstrap.ps1             # 新机器引导（确保 Git → 克隆仓库 → 调 install.ps1）
 ```
+
+## 在其他 Windows 机器上一键部署
+
+**前提**：Windows 10/11，能访问 GitHub，且你是本私有仓库的所有者。
+
+### 方式 A：一行命令（已有 Git）
+
+```powershell
+git clone https://github.com/iamyuen951102/dotfiles.git "$env:USERPROFILE\dotfiles"; & "$env:USERPROFILE\dotfiles\bootstrap.ps1"
+```
+
+首次克隆会弹出 Git Credential Manager 窗口，用你的 GitHub 账号登录授权即可。
+
+### 方式 B：连 Git 都没有的全新机器
+
+```powershell
+winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
+# 重新打开 PowerShell 让 git 进入 PATH，然后执行方式 A
+```
+
+或者从仓库网页保存 `bootstrap.ps1` 后运行（脚本会自动用 winget 安装 Git）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap.ps1
+```
+
+### 脚本会做什么
+
+`install.ps1` 按顺序执行：
+
+1. **环境检查** —— Windows / PowerShell 版本、仓库完整性、是否管理员
+2. **安装命令行工具**（winget，缺什么装什么）
+   `git` · `nu` · `starship` · `zoxide` · `fzf` · `bat` · `rg` · `carapace` · `fastfetch` · `node`(LTS) · `python`(3.13) · Windows Terminal
+3. **安装 pi agent** —— `npm i -g @earendil-works/pi-coding-agent`
+4. **部署配置** —— 覆盖前先备份到 `%USERPROFILE%\.dotfiles-backup\<时间戳>`
+5. **扩展依赖** —— 对 `pi/extensions/*` 中带 `package.json` 的目录执行 `npm install`
+6. **技能环境** —— 为 `pdf-reader` 创建 `.venv` 并安装 `PyMuPDF`
+7. **自检** —— 逐项检查 12 个命令与关键配置文件，打印需手动完成的步骤
+
+### 参数
+
+| 参数 | 说明 |
+|---|---|
+| `-SkipDeps` | 只部署配置，不装任何工具/依赖 |
+| `-SkipSkills` | 跳过 Python 虚拟环境创建 |
+| `-DryRun` | 只打印将执行的操作，不改动任何文件 |
+| `-NoBackup` | 覆盖配置时不备份 |
+
+示例：
+
+```powershell
+.\install.ps1 -DryRun          # 先看会做什么
+.\install.ps1                  # 正式部署（建议以管理员身份运行）
+.\install.ps1 -SkipDeps        # 仅同步配置到已配好的机器
+```
+
+脚本可重复执行（幂等）；退出码 `0` 成功、`2` 有项目失败、`1` 中断。
+
+### 部署后必须手动完成
+
+1. 登录 pi 的模型供应商（`auth.json` 不会被备份）：
+   ```powershell
+   pi auth login openai-codex
+   pi auth login deepseek
+   ```
+2. 首次启动 `pi` 会自动安装 `settings.json` 里声明的 packages
+3. `chrome-devtools` MCP 需要本机有 Chrome
+4. 重开终端让 PATH 生效；如需将 Windows Terminal 设为默认终端，在 WT 设置 → 启动 中开启
+5. 系统级 Catppuccin 配色（可选，会改注册表）：
+   ```powershell
+   reg import "$env:USERPROFILE\catppuccin-windows\apply-catppuccin.reg"
+   ```
 
 ## 目标路径
 
@@ -38,7 +112,7 @@ dotfiles/
 | `themes/fastfetch/config.jsonc` | `%USERPROFILE%\.config\fastfetch\` |
 | `themes/catppuccin-windows/*` | `%USERPROFILE%\catppuccin-windows\` |
 
-## 用法
+## 日常备份与还原
 
 ### 备份（本机 → 仓库 → GitHub）
 
