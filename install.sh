@@ -714,6 +714,28 @@ invoke_extension_deps() {
     done
 }
 
+invoke_extension_patches() {
+    title '应用 pi 扩展补丁'
+
+    local script="${REPO_ROOT}/shared/pi/patches/apply-patches.sh"
+    if [ ! -f "$script" ]; then
+        skip '未找到补丁脚本，跳过'
+        return 0
+    fi
+
+    local args=()
+    if [ "$DRY_RUN" = 1 ]; then
+        args+=(--dry-run)
+    fi
+
+    if bash "$script" ${args[@]+"${args[@]}"}; then
+        ok '扩展补丁已就绪'
+    else
+        warn '存在冲突补丁，需手动处理'
+        fail_add 'pi 扩展补丁'
+    fi
+}
+
 invoke_skill_envs() {
     title '创建技能 Python 环境'
 
@@ -921,6 +943,7 @@ main() {
     invoke_pi_install
     invoke_deploy_configs
     invoke_extension_deps
+    invoke_extension_patches
     invoke_skill_envs
     invoke_shell_cache
     invoke_desktop_appearance

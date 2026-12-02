@@ -84,6 +84,15 @@ Restore-Tree (Join-Path $repo 'windows\catppuccin-windows')    $cat
 # psmux (tmux for Windows)
 Restore-File (Join-Path $repo 'windows\psmux\.psmux.conf') $env:USERPROFILE
 
+# third-party pi extension patches (idempotent; skips uninstalled extensions)
+$patchScript = Join-Path $repo 'shared\pi\patches\apply-patches.ps1'
+Write-Host ''
+if (Test-Path $patchScript) {
+    if ($WhatIfOnly) { & $patchScript -DryRun } else { & $patchScript }
+} else {
+    Write-Warning "missing: $patchScript"
+}
+
 Write-Host ''
 Write-Host '==> next steps (not backed up by design)'
 Write-Host '  1. pi: re-authenticate (auth.json) and run: cd $env:USERPROFILE\.pi\agent; pi'

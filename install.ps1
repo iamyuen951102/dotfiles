@@ -444,6 +444,24 @@ function Invoke-ExtensionDeps {
     }
 }
 
+function Invoke-PatchExtensions {
+    Write-Title '应用 pi 扩展补丁'
+
+    $patchScript = Join-Path $RepoRoot 'shared\pi\patches\apply-patches.ps1'
+    if (-not (Test-Path $patchScript)) {
+        Write-Skip '未找到补丁脚本，跳过'
+        return
+    }
+
+    if ($DryRun) { & $patchScript -DryRun } else { & $patchScript }
+    if ($LASTEXITCODE -eq 0) {
+        Write-Ok '扩展补丁已就绪'
+    } else {
+        Write-Warn2 '存在冲突补丁，需手动处理'
+        Add-Failure 'pi 扩展补丁'
+    }
+}
+
 function Invoke-SkillEnvs {
     Write-Title '创建技能 Python 环境'
 
@@ -598,6 +616,7 @@ try {
     Invoke-PiInstall
     Invoke-DeployConfigs
     Invoke-ExtensionDeps
+    Invoke-PatchExtensions
     Invoke-SkillEnvs
     Invoke-Verify
     Show-Summary

@@ -10,7 +10,34 @@
 | `pi-interactive-subagents-crlf-frontmatter.patch` | `pi-extension/subagents/index.ts` | v3.7.2 | 兼容 CRLF 的 agent frontmatter 解析（Windows 上 `agents/*.md` 为 CRLF 时 frontmatter 匹配失败） |
 | `pi-interactive-subagents-win32-psmux-nushell.patch` | `pi-extension/subagents/cmux.ts` | v3.7.2 | 让 subagent 能在 psmux（Nushell pane）下启动：绝对路径 bash + shell 感知调用前缀 + 脚本内补 MSYS PATH |
 
-## 应用
+## 自动化（推荐）
+
+补丁由脚本统一应用，幂等，可反复执行：
+
+```powershell
+# Windows (PowerShell 5.1+)
+.\shared\pi\patches\apply-patches.ps1            # 应用
+.\shared\pi\patches\apply-patches.ps1 -DryRun    # 只检查
+```
+
+```bash
+# Linux / macOS / git-bash
+./shared/pi/patches/apply-patches.sh              # 应用
+./shared/pi/patches/apply-patches.sh --dry-run    # 只检查
+```
+
+行为与退出码：
+
+| 状态 | 输出 | 动作 |
+|---|---|---|
+| 已应用 | `ok  already applied` | 跳过 |
+| 可干净应用 | `applied` | `git apply` |
+| 上游已变更 | `CONFLICT` | 不改动，退出码 1 |
+| 扩展仓库未安装 | `missing repo` | 跳过（首次启动 pi 克隆扩展后再跑） |
+
+自动调用点：`apply.ps1`（恢复配置后）、`install.ps1` / `install.sh`（部署配置后）。两处都会在扩展尚未安装时安全跳过。扩展升级后（pi 自动 `git pull`）重跑一次即可。
+
+## 手动应用
 
 补丁相对扩展仓库根目录（`-p1`）生成：
 
