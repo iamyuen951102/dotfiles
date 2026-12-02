@@ -18,6 +18,7 @@ dotfiles/
 │   │   ├── mcp-adapter.json       # MCP 适配器设置
 │   │   ├── agents/                # 子代理定义（6 个）
 │   │   ├── extensions/            # 扩展源码（已排除 node_modules）
+│   │   ├── patches/               # 第三方扩展的本地修复补丁（含说明）
 │   │   └── skills/                # 技能（已排除 .venv / __pycache__）
 │   ├── starship.toml              # Starship 提示符（含配色）
 │   └── fastfetch/config.jsonc

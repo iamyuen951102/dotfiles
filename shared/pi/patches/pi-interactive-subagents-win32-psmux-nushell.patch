@@ -1,0 +1,104 @@
+diff --git a/pi-extension/subagents/cmux.ts b/pi-extension/subagents/cmux.ts
+index 979684b..262b5c6 100644
+--- a/pi-extension/subagents/cmux.ts
++++ b/pi-extension/subagents/cmux.ts
+@@ -1063,6 +1063,80 @@ export function sendEscape(surface: string): void {
+   zellijActionSync(["write", "27"], surface);
+ }
+ 
++/**
++ * Windows/mux panes (psmux `default-shell nu`, pwsh, cmd) frequently start with
++ * a PATH that omits the MSYS coreutils directories, so a bare `bash` is not
++ * resolvable ("Command `bash` not found") and, once started, bash-based npm
++ * wrappers die with `sed: command not found`. Restore the usual MSYS dirs first.
++ */
++const MSYS_PATH_PREAMBLE = [
++  "for _d in /usr/bin /usr/local/bin /mingw64/bin; do",
++  '  case ":$PATH:" in *":$_d:"*) ;; *) PATH="$_d:$PATH" ;; esac',
++  "done",
++  "export PATH",
++  "unset _d",
++].join("\n");
++
++const WIN32_BASH_CANDIDATES = [
++  "C:/Program Files/Git/usr/bin/bash.exe",
++  "C:/Program Files/Git/bin/bash.exe",
++  "C:/Program Files (x86)/Git/usr/bin/bash.exe",
++  "C:/Program Files (x86)/Git/bin/bash.exe",
++];
++
++function resolveWin32Bash(): string | null {
++  for (const candidate of WIN32_BASH_CANDIDATES) {
++    if (existsSync(candidate)) return candidate;
++  }
++  for (const dir of (process.env.PATH ?? "").split(";")) {
++    const trimmed = dir.trim();
++    if (!trimmed) continue;
++    for (const name of ["bash.exe", "bash"]) {
++      const candidate = join(trimmed, name);
++      if (existsSync(candidate)) return candidate;
++    }
++  }
++  return null;
++}
++
++let cachedWin32ShellPrefix: string | null = null;
++
++/**
++ * How the pane shell must spell an absolute command path:
++ *   nushell          `^'C:/...bash.exe'`  (a bare quoted string is a parser error)
++ *   pwsh/powershell  `& 'C:/...bash.exe'`
++ *   cmd / sh-like    `'C:/...bash.exe'`
++ */
++function win32ShellPrefix(): string {
++  if (cachedWin32ShellPrefix !== null) return cachedWin32ShellPrefix;
++  let prefix = "";
++  try {
++    const backend = requireMuxBackend();
++    if (backend === "tmux") {
++      const shell = execFileSync("tmux", ["show", "-g", "default-shell"], {
++        encoding: "utf8",
++        timeout: 5000,
++      })
++        .trim()
++        .toLowerCase();
++      if (shell.includes("nu")) prefix = "^";
++      else if (shell.includes("pwsh") || shell.includes("powershell")) prefix = "& ";
++    }
++  } catch {
++    // Option not exposed by this mux CLI; fall back to a bare quoted path.
++  }
++  cachedWin32ShellPrefix = prefix;
++  return prefix;
++}
++
++function bashInvocation(scriptPath: string): string {
++  if (process.platform !== "win32") {
++    return `bash ${shellEscape(scriptPath)}`;
++  }
++  const bashPath = resolveWin32Bash() ?? "bash";
++  return `${win32ShellPrefix()}${shellEscape(bashPath)} ${shellEscape(scriptPath)}`;
++}
++
+ /**
+  * Send a long command to a pane by writing it to a script file first.
+  * This avoids terminal line-wrapping issues that break commands exceeding the
+@@ -1089,6 +1163,9 @@ export function sendLongCommand(
+   mkdirSync(dirname(scriptPath), { recursive: true });
+ 
+   const scriptParts = ["#!/bin/bash"];
++  if (process.platform === "win32") {
++    scriptParts.push(MSYS_PATH_PREAMBLE);
++  }
+   if (options?.scriptPreamble) {
+     scriptParts.push(options.scriptPreamble.trimEnd());
+   }
+@@ -1097,7 +1174,7 @@ export function sendLongCommand(
+   writeFileSync(scriptPath, scriptParts.join("\n") + "\n", {
+     mode: 0o755,
+   });
+-  sendCommand(surface, `bash ${shellEscape(scriptPath)}`);
++  sendCommand(surface, bashInvocation(scriptPath));
+   return scriptPath;
+ }
+ 
