@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/pi-adaptive-harness/config.schema.json",
+  "title": "Pi Adaptive Harness configuration",
+  "description": "A configuration layer. Layers are merged: defaults < user (<agentDir>/adaptive-harness/config.json) < project (.pi/adaptive-harness.json) < session. Safety values are floors: higher layers can only tighten them.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "quick",
+        "standard",
+        "complex",
+        "autonomous"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maxParallelAgents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "maxDelegationDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "maxSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "maxMilestones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "maxRepairAttempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "maxReviewAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "maxWallTimeMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        }
+      },
+      "additionalProperties": false
+    },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "standard",
+            "complex",
+            "autonomous"
+          ]
+        },
+        "autoAutonomous": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "models": {
+      "type": "object",
+      "properties": {
+        "fast": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "balanced": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strong": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "profiles": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "include": {
+                "type": "array",
+                "items": {
+                  "const": "*"
+                }
+              },
+              "exclude": {
+                "type": "array",
+                "items": {
+                  "const": "*"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unknownToolPolicy": {
+          "type": "string",
+          "enum": [
+            "inherit-main-only",
+            "deny"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "checkpointAtRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "recommendCompactionAtRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "inheritSubagentContext": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "requireEvidence": {
+          "type": "boolean"
+        },
+        "requireReviewForComplex": {
+          "type": "boolean"
+        },
+        "failOnUnresolvedHighSeverity": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "approveDestructive": {
+          "type": "boolean"
+        },
+        "approveRemoteWrites": {
+          "type": "boolean"
+        },
+        "approveProviderChanges": {
+          "type": "boolean"
+        },
+        "requireIsolatedParallelWrites": {
+          "type": "boolean"
+        },
+        "nonInteractivePolicy": {
+          "type": "string",
+          "enum": [
+            "deny-destructive",
+            "deny-all-writes"
+          ]
+        },
+        "deferCommandsToPi": {
+          "type": "boolean"
+        },
+        "deferReadPathsToPi": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "localOnly": {
+          "const": true
+        },
+        "includePrompts": {
+          "type": "boolean"
+        },
+        "includeToolOutputs": {
+          "type": "boolean"
+        },
+        "retentionDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

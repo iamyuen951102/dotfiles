@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "mode": "auto",
+  "limits": {
+    "maxParallelAgents": 3,
+    "maxDelegationDepth": 1,
+    "maxSteps": 30,
+    "maxMilestones": 5,
+    "maxRepairAttempts": 2,
+    "maxReviewAttempts": 3,
+    "maxWallTimeMinutes": 60
+  },
+  "routing": {
+    "default": "standard",
+    "autoAutonomous": false
+  },
+  "models": {
+    "fast": null,
+    "balanced": null,
+    "strong": null,
+    "review": null
+  },
+  "tools": {
+    "profiles": {
+      "default": {
+        "include": [
+          "*"
+        ],
+        "exclude": []
+      },
+      "scout": {
+        "include": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "subagents_list"
+        ],
+        "exclude": []
+      },
+      "planner": {
+        "include": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "subagents_list"
+        ],
+        "exclude": []
+      },
+      "reviewer": {
+        "include": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "lens_diagnostics"
+        ],
+        "exclude": []
+      }
+    },
+    "unknownToolPolicy": "inherit-main-only"
+  },
+  "context": {
+    "checkpointAtRatio": 0.6,
+    "recommendCompactionAtRatio": 0.75,
+    "inheritSubagentContext": false
+  },
+  "verification": {
+    "requireEvidence": true,
+    "requireReviewForComplex": true,
+    "failOnUnresolvedHighSeverity": true
+  },
+  "safety": {
+    "approveDestructive": true,
+    "approveRemoteWrites": true,
+    "approveProviderChanges": true,
+    "requireIsolatedParallelWrites": true,
+    "nonInteractivePolicy": "deny-destructive",
+    "deferCommandsToPi": false,
+    "deferReadPathsToPi": false
+  },
+  "telemetry": {
+    "localOnly": true,
+    "includePrompts": false,
+    "includeToolOutputs": false,
+    "retentionDays": 14
+  }
+}

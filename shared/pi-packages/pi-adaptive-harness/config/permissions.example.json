@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "safety": {
+    "approveDestructive": true,
+    "approveRemoteWrites": true,
+    "approveProviderChanges": true,
+    "requireIsolatedParallelWrites": true,
+    "nonInteractivePolicy": "deny-destructive"
+  },
+  "verification": {
+    "requireEvidence": true,
+    "requireReviewForComplex": true,
+    "failOnUnresolvedHighSeverity": true
+  },
+  "telemetry": {
+    "localOnly": true,
+    "includePrompts": false,
+    "includeToolOutputs": false,
+    "retentionDays": 14
+  }
+}

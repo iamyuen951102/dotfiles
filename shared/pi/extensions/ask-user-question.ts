@@ -200,6 +200,25 @@ function buildResult(question: string, context: string | undefined, mode: AskUse
 	};
 }
 
+// ---------------------------------------------------------------------------
+// Nav helpers
+// Some multiplexers (psmux/tmux on Windows) swallow arrow keys, so mirror the
+// navigation on Ctrl+P/Ctrl+N and j/k, and let digits jump to a numbered item.
+// ---------------------------------------------------------------------------
+function isNavUp(data: string): boolean {
+	return matchesKey(data, Key.up) || matchesKey(data, Key.ctrl("p")) || data === "k";
+}
+
+function isNavDown(data: string): boolean {
+	return matchesKey(data, Key.down) || matchesKey(data, Key.ctrl("n")) || data === "j";
+}
+
+/** 1-based digit typed by the user, returned as a 0-based index. */
+function navDigitIndex(data: string): number | null {
+	if (data.length === 1 && data >= "1" && data <= "9") return Number(data) - 1;
+	return null;
+}
+
 async function askSingleChoice(
 	ctx: any,
 	question: string,
@@ -243,16 +262,29 @@ async function askSingleChoice(
 				return;
 			}
 
-			if (matchesKey(data, Key.up)) {
+			if (isNavUp(data)) {
 				optionIndex = Math.max(0, optionIndex - 1);
 				refresh();
 				return;
 			}
-			if (matchesKey(data, Key.down)) {
+			if (isNavDown(data)) {
 				optionIndex = Math.min(allOptions.length - 1, optionIndex + 1);
 				refresh();
 				return;
 			}
+
+			const digitIndex = navDigitIndex(data);
+			if (digitIndex !== null && digitIndex < options.length) {
+				const picked = allOptions[digitIndex];
+				done({
+					type: "option",
+					label: picked.label,
+					value: picked.value,
+					index: picked.index!,
+				});
+				return;
+			}
+
 			if (matchesKey(data, Key.enter)) {
 				const selected = allOptions[optionIndex];
 				if (selected.isOther) {
@@ -314,7 +346,7 @@ async function askSingleChoice(
 				add(theme.fg("dim", " Enter to submit • Esc to go back"));
 			} else {
 				lines.push("");
-				add(theme.fg("dim", " ↑↓ navigate • Enter select • Esc cancel"));
+				add(theme.fg("dim", " ↑↓ / j k / 1-9 navigate • Enter select • Esc cancel"));
 			}
 
 			add(theme.fg("accent", "─".repeat(width)));
@@ -400,13 +432,20 @@ async function askMultiChoice(
 				return;
 			}
 
-			if (matchesKey(data, Key.up)) {
+			if (isNavUp(data)) {
 				optionIndex = Math.max(0, optionIndex - 1);
 				refresh();
 				return;
 			}
-			if (matchesKey(data, Key.down)) {
+			if (isNavDown(data)) {
 				optionIndex = Math.min(allItems.length - 1, optionIndex + 1);
+				refresh();
+				return;
+			}
+
+			const digitIndex = navDigitIndex(data);
+			if (digitIndex !== null && digitIndex < choiceItems.length) {
+				optionIndex = digitIndex;
 				refresh();
 				return;
 			}
@@ -519,7 +558,7 @@ async function askMultiChoice(
 				if (selected.size === 0) {
 					add(theme.fg("warning", " Select at least one answer before submitting."));
 				}
-				add(theme.fg("dim", " ↑↓ navigate • Space toggle • Enter edit/submit • Esc cancel"));
+				add(theme.fg("dim", " ↑↓ / j k / 1-9 navigate • Space toggle • Enter edit/submit • Esc cancel"));
 			}
 
 			add(theme.fg("accent", "─".repeat(width)));

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "mode": "auto",
+  "safety": {
+    "deferCommandsToPi": true,
+    "deferReadPathsToPi": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "auto",
+  "routing": {
+    "default": "standard",
+    "autoAutonomous": false
+  },
+  "limits": {
+    "maxParallelAgents": 3,
+    "maxDelegationDepth": 1,
+    "maxSteps": 30,
+    "maxMilestones": 5,
+    "maxRepairAttempts": 2,
+    "maxReviewAttempts": 3,
+    "maxWallTimeMinutes": 60
+  },
+  "models": {
+    "fast": null,
+    "balanced": null,
+    "strong": null,
+    "review": null
+  }
+}

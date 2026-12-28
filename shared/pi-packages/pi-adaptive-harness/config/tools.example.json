@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "tools": {
+    "profiles": {
+      "default": { "include": ["*"], "exclude": [] },
+      "scout": { "include": ["read", "grep", "find", "ls", "subagents_list"], "exclude": ["bash", "write", "edit"] },
+      "planner": { "include": ["read", "grep", "find", "ls", "subagents_list"], "exclude": ["bash", "write", "edit"] },
+      "reviewer": { "include": ["read", "grep", "find", "ls", "lens_diagnostics"], "exclude": ["bash", "write", "edit"] },
+      "tester": { "include": ["read", "grep", "find", "ls", "bash"], "exclude": ["write", "edit"] },
+      "documenter": { "include": ["read", "grep", "find", "ls", "write", "edit"], "exclude": ["bash"] }
+    },
+    "unknownToolPolicy": "inherit-main-only"
+  }
+}

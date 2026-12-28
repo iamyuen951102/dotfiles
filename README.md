@@ -141,6 +141,16 @@ REPO_URL=https://<user>:<token>@github.com/iamyuen951102/dotfiles.git ./bootstra
 
 ### 部署后必须手动完成
 
+首次启动 Pi 前，请手动恢复以下项目。现有同步与安装脚本未覆盖它们，后续备份时也需要单独复制。
+
+| 仓库路径 | 恢复位置 |
+|---|---|
+| `shared/pi-packages/pi-adaptive-harness/` | `~/.pi/packages/pi-adaptive-harness/` |
+| `shared/pi/adaptive-harness/config.json` | `~/.pi/agent/adaptive-harness/config.json` |
+| `shared/pi/keybindings.json` | `~/.pi/agent/keybindings.json` |
+
+`settings.json` 中的本地包路径使用 Windows 分隔符。Linux 上请改为 `../packages/pi-adaptive-harness`。含有密钥的 `models.json` 不在备份中，如需自定义模型服务，请在本机重新配置。
+
 ```bash
 # 1. 登录 pi 的模型供应商（凭据不会被备份）
 pi auth login openai-codex

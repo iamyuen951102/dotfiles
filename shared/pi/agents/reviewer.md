@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Use after significant code changes to review correctness, security, and maintainability.
+model: openai-codex/gpt-6.2-sol
 thinking: high
 tools: read, grep, find, ls
 session-mode: lineage-only

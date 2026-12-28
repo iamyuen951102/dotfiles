@@ -1,0 +1,49 @@
+{
+  "name": "pi-adaptive-harness",
+  "version": "0.1.0",
+  "description": "Adaptive task-routing, policy, quality-gate and state-tracking harness for Pi Coding Agent. Native-first, config-driven, zero runtime dependencies.",
+  "type": "module",
+  "private": true,
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "agent-harness",
+    "orchestration"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/adaptive-harness.ts"
+    ],
+    "skills": [
+      "./resources/skills"
+    ],
+    "prompts": [
+      "./resources/prompts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/unit tests/integration",
+    "test:unit": "node --test tests/unit",
+    "test:integration": "node --test tests/integration",
+    "doctor": "node scripts/doctor.mjs",
+    "install:local": "node scripts/install.mjs",
+    "uninstall:local": "node scripts/uninstall.mjs",
+    "gen:schema": "node scripts/gen-schema.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
